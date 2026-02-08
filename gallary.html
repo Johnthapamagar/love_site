@@ -1,0 +1,192 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Hanging Photo Collage with Hearts</title>
+
+<style>
+body{
+    margin:0;
+    overflow:hidden;
+    height:100vh;
+    background:url("/images/ff.jpg") center/cover no-repeat;
+    font-family: Arial, sans-serif;
+}
+
+
+/* FULL SCREEN */
+.scene{
+    position:relative;
+    width:100vw;
+    height:100vh;
+    z-index:2;
+}
+
+/* STRING */
+.string{
+    position:absolute;
+    width:3px;
+    background:#444;
+    top:0;
+    transform-origin:top center;
+}
+
+/* POLAROID */
+.box{
+    position:absolute;
+    width:180px;
+    height:210px;
+    background:white;
+    padding:12px 12px 35px;
+    box-shadow:0 12px 25px rgba(0,0,0,.25);
+    border-radius:6px;
+    transform-origin:top center;
+    cursor:pointer;
+}
+
+.box img{
+    width:100%;
+    height:100%;
+    object-fit:cover;
+    background:black;
+    border-radius:4px;
+}
+
+/* HEARTS */
+.heart{
+    position:absolute;
+    bottom:-30px;
+    font-size:20px;
+    opacity:0.8;
+    animation:floatUp linear infinite;
+    pointer-events:none;
+    z-index:1;
+}
+
+@keyframes floatUp{
+    0%{
+        transform:translateY(0) scale(1);
+        opacity:0;
+    }
+    10%{
+        opacity:1;
+    }
+    100%{
+        transform:translateY(-120vh) scale(1.6);
+        opacity:0;
+    }
+}
+
+input{ display:none; }
+</style>
+</head>
+
+<body>
+
+<div class="scene" id="scene"></div>
+<input type="file" id="upload" accept="image/*">
+
+<script>
+const scene = document.getElementById("scene");
+const upload = document.getElementById("upload");
+let currentImg;
+
+/* ===== DEFAULT IMAGES ===== */
+const images = [
+    "/images/i1.jpeg",
+    "/images/haha.jpeg",
+    "/images/i2.jpeg",
+    "/images/i3.jpeg",
+    "/images/waa.jpeg",
+    "/images/i4.jpeg"
+];
+
+const count = images.length;
+const high = 140;
+const low  = 320;
+
+/* ======================
+   CREATE FRAMES
+====================== */
+for(let i=0;i<count;i++){
+
+    const x = (i+1)*(100/(count+1));
+    const length = (i%2===0)? high : low;
+
+    const string = document.createElement("div");
+    string.className = "string";
+    string.style.left = x + "%";
+    string.style.height = length + "px";
+
+    const box = document.createElement("div");
+    box.className = "box";
+    box.style.left = `calc(${x}% - 90px)`;
+    box.style.top  = length + "px";
+
+    const img = document.createElement("img");
+    img.src = images[i];
+
+    box.appendChild(img);
+    scene.appendChild(string);
+    scene.appendChild(box);
+
+    img.addEventListener("click",()=>{
+        currentImg = img;
+        upload.click();
+    });
+
+    let angle = 0;
+    let speed = (Math.random()*0.02)+0.01;
+
+    function swing(){
+        angle += speed;
+        const rot = Math.sin(angle) * 6;
+        string.style.transform = `rotate(${rot}deg)`;
+        box.style.transform = `rotate(${rot}deg)`;
+        requestAnimationFrame(swing);
+    }
+    swing();
+}
+
+/* upload logic */
+upload.addEventListener("change",()=>{
+    const file = upload.files[0];
+    if(!file || !currentImg) return;
+
+    const reader = new FileReader();
+    reader.onload = e => currentImg.src = e.target.result;
+    reader.readAsDataURL(file);
+
+    upload.value = "";
+});
+
+/* ======================
+   HEART BACKGROUND LOOP
+====================== */
+
+const colors = ["#ff4d6d", "#ff85a1", "#4da6ff"];
+
+function createHeart(){
+    const heart = document.createElement("div");
+    heart.className = "heart";
+    heart.innerHTML = "❤";
+
+    heart.style.left = Math.random() * 100 + "vw";
+    heart.style.fontSize = (Math.random() * 18 + 12) + "px";
+    heart.style.color = colors[Math.floor(Math.random() * colors.length)];
+    heart.style.animationDuration = (Math.random() * 5 + 5) + "s";
+
+    document.body.appendChild(heart);
+    setTimeout(()=>heart.remove(), 10000);
+}
+
+setInterval(()=>{
+    for(let i=0;i<5;i++){
+        createHeart();
+    }
+}, 350);
+</script>
+
+</body>
+</html>

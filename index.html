@@ -1,0 +1,221 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Be My Valentine?</title>
+
+  <style>
+    * {
+      box-sizing: border-box;
+      font-family: "Poppins", sans-serif;
+    }
+
+    body {
+      height: 100vh;
+      margin: 0;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      overflow: hidden;
+      background-image: url("/images/ff.jpg");
+      background-size: cover;
+      background-position: center;
+      background-repeat: no-repeat;
+    }
+
+    .card {
+      background: rgba(255, 255, 255, 0.95);
+      padding: 40px;
+      border-radius: 20px;
+      text-align: center;
+      box-shadow: 0 10px 25px rgba(0,0,0,0.25);
+      width: 350px;
+      z-index: 10;
+    }
+
+    h1 {
+      color: #e63946;
+      margin-bottom: 20px;
+    }
+
+    .buttons {
+      margin-top: 30px;
+      position: relative;
+      height: 80px;
+    }
+
+    button {
+      padding: 12px 25px;
+      font-size: 16px;
+      border: none;
+      border-radius: 25px;
+      cursor: pointer;
+      transition: 0.2s ease;
+    }
+
+    #yesBtn {
+      background: #e63946;
+      color: white;
+      margin-right: 20px;
+    }
+
+    #yesBtn:hover {
+      background: #d62839;
+      transform: scale(1.05);
+    }
+
+    #noBtn {
+      background: #adb5bd;
+      color: #333;
+      position: absolute;
+    }
+
+    .message {
+      margin-top: 25px;
+      font-size: 18px;
+      color: #2a9d8f;
+      display: none;
+    }
+
+    /* 💖 CLICK HERE LINK (HIDDEN INITIALLY) */
+    .next-link {
+      display: none;
+      margin-top: 15px;
+      font-size: 16px;
+    }
+
+    .next-link a {
+      color: #e63946;
+      font-weight: bold;
+      text-decoration: none;
+      border-bottom: 2px solid #e63946;
+    }
+
+    .next-link a:hover {
+      color: #d62839;
+      border-color: #d62839;
+    }
+
+    /* 💬 No button popup text */
+    .no-text {
+      position: absolute;
+      background: #ffccd5;
+      color: #6a040f;
+      padding: 6px 10px;
+      border-radius: 12px;
+      font-size: 13px;
+      white-space: nowrap;
+      pointer-events: none;
+      transform: translate(-50%, -120%);
+      animation: pop 0.3s ease;
+    }
+
+    @keyframes pop {
+      from {
+        transform: translate(-50%, -150%) scale(0.8);
+        opacity: 0;
+      }
+      to {
+        transform: translate(-50%, -120%) scale(1);
+        opacity: 1;
+      }
+    }
+
+    /* 💖 Floating hearts */
+    .heart {
+      position: absolute;
+      bottom: -20px;
+      font-size: 24px;
+      animation: floatUp 4s linear forwards;
+      pointer-events: none;
+    }
+
+    @keyframes floatUp {
+      0% {
+        transform: translateY(0) scale(1);
+        opacity: 1;
+      }
+      100% {
+        transform: translateY(-100vh) scale(1.6);
+        opacity: 0;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+  <div class="card">
+    <h1>Will you be my Valentine? 💖</h1>
+
+    <div class="buttons">
+      <button id="yesBtn">Yes 💙</button>
+      <button id="noBtn">No 😭</button>
+    </div>
+
+    <div class="message" id="message">
+      Yay! 💕 I love you sooooo much Meri pyari Hangma!
+    </div>
+
+    <!-- 💖 CLICK HERE (appears after YES) -->
+    <div class="next-link" id="nextLink">
+      👉 <a href="/html/gallary.html">Click here 💖</a>
+    </div>
+  </div>
+
+  <script>
+    const noBtn = document.getElementById("noBtn");
+    const yesBtn = document.getElementById("yesBtn");
+    const message = document.getElementById("message");
+    const nextLink = document.getElementById("nextLink");
+
+    const noMessages = [
+      "NOOO 😭",
+      "Go away!",
+      "Don’t come close 😱",
+      "RUNNNNN 🏃‍♀️",
+      "Pick YESSS 💘",
+      "Please say yes! 🙏",
+      "I love youuuuu! 💕",
+    ];
+
+    // 😈 No button runs away
+    noBtn.addEventListener("mouseover", () => {
+      showNoText();
+      const x = Math.random() * 200 - 100;
+      const y = Math.random() * 120 - 60;
+      noBtn.style.transform = `translate(${x}px, ${y}px)`;
+    });
+
+    function showNoText() {
+      const text = document.createElement("div");
+      text.className = "no-text";
+      text.innerText = noMessages[Math.floor(Math.random() * noMessages.length)];
+      noBtn.appendChild(text);
+      setTimeout(() => text.remove(), 800);
+    }
+
+    // 💖 YES BUTTON
+    yesBtn.addEventListener("click", () => {
+      message.style.display = "block";
+      nextLink.style.display = "block"; // 👈 SHOW CLICK HERE
+      launchHearts();
+    });
+
+    function launchHearts() {
+      const hearts = ["❤️", "💙", "💗"];
+      for (let i = 0; i < 35; i++) {
+        const heart = document.createElement("div");
+        heart.className = "heart";
+        heart.innerText = hearts[Math.floor(Math.random() * hearts.length)];
+        heart.style.left = Math.random() * 100 + "vw";
+        heart.style.fontSize = Math.random() * 20 + 20 + "px";
+        heart.style.animationDuration = Math.random() * 2 + 3 + "s";
+        document.body.appendChild(heart);
+        setTimeout(() => heart.remove(), 5000);
+      }
+    }
+  </script>
+
+</body>
+</html>
